@@ -1,0 +1,269 @@
+# ## Decorator Command
+# @bot.tree.command(
+#     name="decorator",
+#     description="Change the decorator in your name",
+#     guild=guild
+# )
+# async def decorator(
+#         interaction: discord.Interaction,
+#         member: discord.Member,
+#         left_side: str,
+#         right_side: str
+# ):
+#     player_mentioned = await bot.get_player(member)
+#     await player_mentioned.decorator_update(left_side, right_side)
+#     await interaction.response.send_message("Decorator updated!")
+
+# ## Decorator market
+# @client.tree.command(
+#     name="decorator_market",
+#     description="Displays the market for decorators.",
+#     guild=guild
+# )
+#
+# async def decorator_market(interaction: discord.Interaction):
+#     refresh_timestamp = int(client.next_market_refresh.timestamp())
+#     embed = discord.Embed(
+#         title="Decorator Market",
+#         description=f"Decorators refreshes in <t:{refresh_timestamp}:R>",
+#         colour=discord.Colour.dark_red()
+#     )
+#
+#     counter = 0
+#     for decorator in random_decorator_list:
+#         counter += 1
+#         embed.add_field(
+#             name=f"🎉 {counter} = {decorator["Decorator"]}",
+#             value=f"> Cost: {decorator["Cost"]}\n> Rarity: {decorator["Rarity"]}",
+#             inline=True
+#         )
+#
+#
+#     await interaction.response.send_message(
+#         embed=embed,
+#     )
+
+
+
+
+
+# ## Decorator buy
+# @bot.tree.command(
+#     name="decorator_buy",
+#     description="Used to buy a decorator",
+#     guild=guild
+# )
+#
+# async def decorator_buy(interaction: discord.Interaction, id:int):
+#     player = await bot.get_player(interaction.user)
+#     view = ConfirmView(interaction.user)
+#
+#     if id < 1 or id > 6:
+#         embed = discord.Embed(
+#             title="Buying decorators",
+#             description=f"Invalid id, there are only ever 6 decorators in the marketplace",
+#             colour=discord.Colour.dark_red()
+#         )
+#         await interaction.response.send_message(
+#             embed=embed,
+#         )
+#
+#     elif player.shards < random_decorator_list[id-1]["Cost"]:
+#         embed = discord.Embed(
+#             title="Buying decorators",
+#             description=f"You do not have enough shards",
+#             colour=discord.Colour.dark_red()
+#         )
+#         await interaction.response.send_message(
+#             embed=embed,
+#         )
+#
+#     else:
+#         embed = discord.Embed(
+#             title="Confirm buying",
+#             description=f"Are you sure you want to buy the {random_decorator_list[id-1]["Decorator"]} decorator? ",
+#             colour=discord.Colour.dark_red()
+#         )
+#
+#         await interaction.response.send_message(
+#             embed=embed,
+#             view=view
+#         )
+#
+#         await view.wait()
+#
+#         if view.confirm:
+#             player.decorator = random_decorator_list[id-1]["Decorator"].split("0")
+#             player.shards -= random_decorator_list[id-1]["Cost"]
+#             await player.nick_name_update()
+
+
+
+# ### Main program
+#
+# decorator_dict = {}
+# decorator_list_of_dict = []
+# random_decorator_list = []
+# with open("decorators.txt", encoding="utf-8") as decorator_file:
+#     for line in decorator_file:
+#         decorator, rarity, cost = line.strip().split("|")
+#
+#         decorator_dict[decorator] = {
+#             "Rarity": rarity,
+#             "Cost": int(cost),
+#             "Decorator": decorator
+#         }
+#
+#         decorator_list_of_dict.append(decorator_dict[decorator])
+
+
+
+# market_refresh_duration = 5
+# @tasks.loop(minutes=market_refresh_duration)
+# async def refresh_market():
+#     global decorator_list_of_dict
+#     global random_decorator_list
+#     random_decorator_list = random.sample(decorator_list_of_dict, 6)
+#     client.next_market_refresh = datetime.now() + timedelta(minutes=market_refresh_duration)
+
+
+@bot.tree.command(
+#     name="shard_bal",
+#     description="Check how many shards someone owns",
+#     guild=guild
+# )
+# async def shard_bal(
+#         interaction,
+#         member: discord.Member,
+# ):
+#     player_mentioned = await bot.get_player(member)
+#     embed = discord.Embed(
+#         title="Shard Balance",
+#         description=f"Displaying shard balance",
+#         colour=discord.Colour.dark_red()
+#     )
+#
+#     embed.add_field(
+#         name="**Nickname** 💬",
+#         value=f"{player_mentioned.decorator[0]}{player_mentioned.nickname}{player_mentioned.decorator[1]}",
+#         inline=True
+#     )
+#
+#     embed.add_field(
+#         name="**Void Shards**🔸",
+#         value=player_mentioned.void_shards,
+#         inline=True
+#     )
+#
+#     embed.add_field(
+#         name="**Shards**🔹",
+#         value=player_mentioned.shards,
+#         inline=True
+#     )
+#
+#     embed.set_footer(
+#         text="The Red Silk is nigh"
+#     )
+#
+#     embed.set_thumbnail(
+#         url = member.display_avatar.url
+#     )
+#
+#     await interaction.response.send_message(embed=embed)
+
+
+# ## Mining
+# @bot.tree.command(
+#     name="mine",
+#     description="Mine for a random amount of shards",
+#     guild=guild
+# )
+# async def mine(
+#     interaction,
+# ):
+#     player = await bot.get_player(interaction.user)
+#     awarded = player.mine()
+#     await bot.update_player(player)
+#
+#     embed = discord.Embed(
+#         title="Mining ⛏",
+#         description=f"Successful! You mined {awarded} shards" + "🔹"*awarded + "\nOh? It seems you found a void shard too! ",
+#         colour=discord.Colour.dark_red()
+#     )
+#
+#     embed.set_thumbnail(
+#         url="https://media.discordapp.net/attachments/1147544401330061316/1521483356435382302/1583538561988.jpeg?ex=6a44ff4b&is=6a43adcb&hm=62753bcbded0e90c9e330d0a70ba873a62ba252a81ec764669e0846a7662c213&=&format=png&width=1000&height=1000"
+#     )
+#
+#     await interaction.response.send_message(embed=embed)
+
+## Reset shards
+# @bot.tree.command(
+#     name="reset_shards",
+#     description="Permanently erase your shards",
+#     guild=guild
+# )
+# async def reset_shards(
+#     interaction,
+# ):
+#     view = ConfirmView(interaction.user)
+#     await interaction.response.send_message(
+#         f"Are you sure you want to do this? **This cannot be undone**",
+#         view = view
+#     )
+#
+#     await view.wait()
+#     player = await bot.get_player(interaction.user)
+#
+#     if view.confirm:
+#         await player.reset_shards()
+
+
+# ## Transfer Command
+# @bot.tree.command(
+#     name="transfer",
+#     description="Displays all available commands.",
+#     guild=guild
+# )
+#
+# async def transfer(interaction: discord.Interaction, member: discord.Member, void_shards:int, shard: int):
+#
+#     player_mentioned = await bot.get_player(member)
+#     player = await bot.get_player(interaction.user)
+#     view = ConfirmView(interaction.user)
+#
+#     if player.shards < shard or player.void_shards < void_shards:
+#         embed = discord.Embed(
+#             title="Transfer shards",
+#             description=f"You do not have enough shards",
+#             colour=discord.Colour.dark_red()
+#         )
+#         await interaction.response.send_message(
+#             embed=embed,
+#         )
+#     else:
+#         embed = discord.Embed(
+#             title="Transfer shards",
+#             description=f"Do you want to transfer {void_shards} void shards and {shard} shards to {player_mentioned.nickname}?",
+#             colour=discord.Colour.dark_red()
+#         )
+#
+#         await interaction.response.send_message(
+#             embed=embed,
+#             view=view
+#         )
+#
+#         await view.wait()
+#
+#         if view.confirm:
+#             player.shards -= shard
+#             player.void_shards -= void_shards
+#             await player.nick_name_update()
+#
+#             player_mentioned.shards += shard
+#             player_mentioned.void_shards += void_shards
+#             await player_mentioned.nick_name_update()
+
+id|player.void_shards|player.shards|player.decorator[0]|player.decorator[1]|player.nickname
+760000032366919701|10|0|◃▹|◃▹|gae
+1512131913320497282|1|0|◂|▸|◂yolo▸
